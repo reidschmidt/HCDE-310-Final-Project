@@ -1,0 +1,9 @@
+body { font-family: system-ui, sans-serif; max-width: 760px; margin: 0 auto; padding: 1rem; background: #f4f6fb; color: #222; }
+nav a { margin-right: 1rem; font-weight: 600; text-decoration: none; color: #3b5bdb; }
+form label { display: block; margin: .8rem 0; }
+input { padding: .5rem; width: 100%; max-width: 360px; display: block; }
+button { padding: .5rem 1rem; background: #3b5bdb; color: #fff; border: 0; border-radius: 6px; cursor: pointer; }
+.error { background: #ffe3e3; padding: .7rem; border-radius: 6px; color: #a61e1e; }
+.song { background: #fff; padding: .8rem 1rem; margin: 1rem 0; border-radius: 8px; }
+.song small { color: #666; font-weight: normal; }
+.save { margin: 1rem 0; }

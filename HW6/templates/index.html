@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Music for your weather</h1>
+{% if error %}<p class="error">{{ error }}</p>{% endif %}
+<form action="{{ url_for('generate') }}" method="post">
+  <label>Your city <input name="city" placeholder="Seattle" required></label>
+  <label>Favorite genre or artist (optional) <input name="genre" placeholder="indie"></label>
+  <button>Generate playlist</button>
+</form>
+{% endblock %}

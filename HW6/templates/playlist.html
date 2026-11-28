@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>{{ w.city }}: {{ w.temp }}°F, {{ w.condition }}</h1>
+<p>{{ "Daytime" if w.is_day else "Nighttime" }} mood: <strong>{{ mood }}</strong></p>
+<form action="{{ url_for('save') }}" method="post" class="save">
+  <input name="name" placeholder="Name this playlist">
+  <input type="hidden" name="weather" value="{{ weather_json }}">
+  <input type="hidden" name="songs" value="{{ songs_json }}">
+  <input type="hidden" name="mood" value="{{ mood }}">
+  <button>Save playlist</button>
+</form>
+{% for s in songs %}
+<div class="song">
+  <h3>{{ s.title }} <small>{{ s.artist }} · {{ s.genre }}</small></h3>
+  {% if s.preview %}
+    <audio controls src="{{ s.preview }}"></audio>
+  {% else %}
+    <p><small>No preview available for this song.</small></p>
+  {% endif %}
+</div>
+{% endfor %}
+{% endblock %}

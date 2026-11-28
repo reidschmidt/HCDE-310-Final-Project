@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Saved playlists</h1>
+{% for p in playlists %}
+<section class="song">
+  <h2>{{ p.name }}</h2>
+  <p>{{ p.city }} · {{ p.weather_condition }} · {{ p.mood }}</p>
+  <ul>{% for s in p.songs %}<li>{{ s.title }} — {{ s.artist }}</li>{% endfor %}</ul>
+  <form action="{{ url_for('delete', playlist_id=p.playlist_id) }}" method="post"><button>Delete</button></form>
+</section>
+{% else %}
+<p>Nothing saved yet. <a href="{{ url_for('home') }}">Make a playlist</a>.</p>
+{% endfor %}
+{% endblock %}
