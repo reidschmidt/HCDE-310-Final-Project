@@ -34,8 +34,7 @@ Change the # of songs that show up, so the limit.
 
 
 ## 4. Commit where this code last changed
-<!-- Paste the GitHub link after you push. -->
-
+https://github.com/reidschmidt/HCDE-310-Final-Project/blob/main/HW6/cc2_prep_jl.md
 
 ## 5. HW5 problem
 - **One problem the AI's app had (what went wrong and how I'd spot it next time):**
