@@ -7,6 +7,7 @@
 
 ## What works now
 - Recording: [Screen Recording.mp4](<Screen Recording.mp4>) (full flow: enter city, see weather and songs, save, view saved)
+
 - Home page form (city + optional genre) -> `/generate` -> live Open-Meteo weather -> mood -> live iTunes songs, each with a 30-second preview player, shown on the page.
 - "Save playlist" writes to `playlists.json` (keys: playlist_id, name, weather_condition, city, mood, songs). `/saved` reads it back, and it survives an app restart. Each playlist can be deleted.
 - Errors: empty city, unknown city, no songs found, or an API failing all show a message on the home page instead of crashing. A missing or damaged JSON file starts as an empty list.
