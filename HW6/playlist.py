@@ -1,3 +1,4 @@
+# Matches weather with music mood.
 def pick_mood(weather):
     """Weather dict -> (mood, search term for iTunes). Our own logic."""
     cond = weather["condition"]

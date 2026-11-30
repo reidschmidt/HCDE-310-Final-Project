@@ -1,6 +1,7 @@
 import requests
 
-
+# Neither Open-Meteo endpoint requires an API key.
+# HTTP errors and connection problems are raised here and handled by app.py.
 def get_json(base_url, params):
     """Every API call goes through here. Raises if the site is down or
     returns an error status, so app.py can show a friendly message."""
@@ -19,7 +20,7 @@ WEATHER_CODES = {
     99: "thunderstorm",
 }
 
-
+# Converts a city name into geographic coordinates.
 def find_city(city):
     """City name -> dict with name/lat/lon, or None if not found."""
     data = get_json("https://geocoding-api.open-meteo.com/v1/search",
@@ -31,7 +32,7 @@ def find_city(city):
     label = place["name"] + (", " + place["admin1"] if place.get("admin1") else "")
     return {"name": label, "lat": place["latitude"], "lon": place["longitude"]}
 
-
+# Retrieves current weather and organizes the response.
 def get_weather(city):
     """City name -> weather dict, or None if the city isn't found.
     Raises on network errors; app.py catches those."""

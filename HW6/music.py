@@ -1,6 +1,8 @@
 from weather import get_json
 
-
+# Searches iTunes and extracts song information.
+# The iTunes Search API does not require an API key.
+# The search term and optional genre are sent as URL parameters.
 def search_songs(term, genre="", limit=8):
     """iTunes search -> list of song dicts (empty list if nothing found).
     No API key needed. 'preview' is a 30-second clip for an audio tag."""
