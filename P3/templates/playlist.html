@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+{% from "_macros.html" import song_row %}
+{% block title %}{{ mood.name|capitalize }} in {{ place.name }} · Weather Tunes{% endblock %}
+{% block body_class %}page-playlist theme-{{ mood.theme }}{% endblock %}
+{% block content %}
+
+<section class="weather-card theme-{{ mood.theme }}">
+  <div class="wc-top">
+    <div>
+      <p class="wc-place">📍 {{ place.label }}</p>
+      {% if place.alternatives %}
+        <p class="wc-alt">Not the right place? Try
+          {% for alt in place.alternatives %}<a href="{{ url_for('generate', city=alt, genre=genre) }}">{{ alt }}</a>{{ ", " if not loop.last }}{% endfor %}
+        </p>
+      {% endif %}
+    </div>
+    <span class="wc-time">{{ "Day" if w.is_day else "Night" }}{% if w.local_time %} · {{ w.local_time }}{% endif %}</span>
+  </div>
+  <div class="wc-main">
+    <span class="wc-icon" aria-hidden="true">{{ mood.icon }}</span>
+    <div>
+      <div class="wc-temp">{{ w.temp }}°<span>F</span></div>
+      <div class="wc-cond">{{ w.condition|capitalize }}</div>
+    </div>
+  </div>
+  <div class="wc-mood">
+    <span class="mood-pill">Mood: {{ mood.name }}</span>
+  </div>
+</section>
+
+<section class="card why-card">
+  <h2>Why these songs?</h2>
+  <p>{{ mood.why }}</p>
+  {% for line in result.summary %}<p>{{ line }}</p>{% endfor %}
+  {% if result.notice %}
+    <div class="alert alert-soft">
+      <p>{{ result.notice }}</p>
+      {% if result.suggestions %}
+        <p class="alert-sub">Did you mean:</p>
+        <div class="chips">
+          {% for s in result.suggestions %}<a class="chip chip-link" href="{{ url_for('generate', city=city, genre=s) }}">{{ s }}</a>{% endfor %}
+        </div>
+      {% endif %}
+    </div>
+  {% endif %}
+</section>
+
+<section class="playlist-section">
+  <div class="section-head">
+    <div>
+      <h2>Your playlist</h2>
+      <p class="muted">{{ songs|length }} songs · press ▶ to hear a 30-second preview</p>
+    </div>
+    <div class="actions">
+      <a class="btn btn-ghost" href="{{ url_for('generate', city=city, genre=genre) }}" title="Same weather, different picks">⟳ Shuffle</a>
+      <a class="btn btn-ghost" href="{{ url_for('home') }}">New search</a>
+    </div>
+  </div>
+
+  <ol class="tracks" id="main-tracks">
+    {% for s in songs %}{{ song_row(s, loop.index, city) }}{% endfor %}
+  </ol>
+
+  <form action="{{ url_for('save') }}" method="post" class="card save-card">
+    <label for="pl-name">Save this playlist</label>
+    <div class="save-row">
+      <input id="pl-name" name="name" placeholder="{{ mood.name|capitalize }} in {{ place.name }}">
+      <input type="hidden" name="weather" value="{{ weather_json }}">
+      <input type="hidden" name="songs" value="{{ songs_json }}">
+      <input type="hidden" name="mood" value="{{ mood.name }}">
+      <button class="btn btn-primary">Save playlist</button>
+    </div>
+  </form>
+</section>
+
+<section class="local-section" id="local-section"
+  data-url="{{ url_for('local_sounds', name=place.name, region=place.region, county=place.county, country=place.country,
+                       primary='1' if place.is_primary else '0', mood=mood.key, genre_key=result.genre_key or '') }}">
+  <div class="section-head">
+    <div>
+      <h2>Sounds From Your Location</h2>
+      <p class="muted">Artists connected to {{ place.name }}, separate from your weather playlist.</p>
+    </div>
+  </div>
+  <div id="local-body">
+    <div class="local-loading"><span class="spinner dark"></span> Looking up artists from {{ place.name }} on MusicBrainz…</div>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  // Load the location section on its own so the playlist shows up right away
+  (function () {
+    const section = document.getElementById("local-section");
+    const body = document.getElementById("local-body");
+    const loading = body.innerHTML;
+    function load() {
+      body.innerHTML = loading;
+      fetch(section.dataset.url)
+        .then(r => (r.status === 204 ? "" : r.text()))
+        .then(html => {
+          if (!html.trim()) { section.hidden = true; return; }
+          body.innerHTML = html;
+        })
+        .catch(() => { body.innerHTML = '<p class="muted empty-note">Local artists are unavailable right now.</p>'; });
+    }
+    body.addEventListener("click", e => { if (e.target.closest("[data-retry-local]")) load(); });
+    load();
+  })();
+</script>
+{% endblock %}

@@ -1,0 +1,34 @@
+{# One song row with its own play/pause button. player.js does the playing. #}
+{% macro song_row(s, number=None, city=None) %}
+<li class="track{{ ' no-preview' if not s.preview }}"
+    {% if s.preview %}data-preview="{{ s.preview }}"{% endif %}
+    data-title="{{ s.title }}" data-artist="{{ s.artist }}" data-art="{{ s.artwork or '' }}">
+  <div class="track-art">
+    {% if s.artwork %}<img src="{{ s.artwork }}" alt="" loading="lazy">{% else %}<span class="art-fallback">♪</span>{% endif %}
+    {% if s.preview %}
+      <button type="button" class="play-btn" aria-label="Play preview of {{ s.title }} by {{ s.artist }}">
+        <span class="icon-play"></span><span class="icon-pause"></span>
+      </button>
+    {% endif %}
+  </div>
+  <div class="track-main">
+    <div class="track-title">
+      {% if number %}<span class="track-num">{{ number }}</span>{% endif %}
+      <strong>{{ s.title }}</strong>
+      <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>
+    </div>
+    <div class="track-meta">
+      <span>{{ s.artist }}</span>{% if s.genre %}<span class="dot">·</span><span>{{ s.genre }}</span>{% endif %}
+    </div>
+    <div class="track-bar"><span></span></div>
+    {% if not s.preview %}<div class="track-status">No preview available for this song.</div>{% endif %}
+  </div>
+  <div class="track-side">
+    {% if s.reason %}<span class="chip">{{ s.reason }}</span>{% endif %}
+    {% if city %}
+      <a class="more-link" href="{{ url_for('generate', city=city, genre=s.lead or s.artist) }}"
+         title="New playlist built around {{ s.artist }}">More like this →</a>
+    {% endif %}
+  </div>
+</li>
+{% endmacro %}

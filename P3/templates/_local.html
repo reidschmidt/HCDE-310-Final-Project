@@ -1,0 +1,32 @@
+{% from "_macros.html" import song_row %}
+{% if local is none %}
+  <div class="empty-note retry-note">
+    <span>MusicBrainz is busy, so we couldn't load local artists. Your playlist above isn't affected.</span>
+    <button type="button" class="btn btn-ghost" data-retry-local>Try again</button>
+  </div>
+{% elif not local.artists %}
+  <p class="muted empty-note">MusicBrainz doesn't list any artists from {{ place.name }} that we could also find on iTunes, so there's nothing to show here.</p>
+{% else %}
+  {% if local.widened %}
+    <p class="muted">We couldn't find enough artists from {{ place.name }} itself, so these are from {{ local.place }}.</p>
+  {% endif %}
+  <div class="local-grid">
+    {% for a in local.artists %}
+    <article class="card local-card">
+      <header>
+        <h3>{{ a.name }}</h3>
+        {% if a.fits %}<span class="chip chip-accent" title="Their MusicBrainz genres fit your mood or music choice">Fits your vibe</span>{% endif %}
+      </header>
+      <p class="local-why">📍 {{ a.why }}</p>
+      {% if a.tags %}
+        <div class="chips small">{% for t in a.tags %}<span class="chip chip-muted">{{ t }}</span>{% endfor %}</div>
+      {% endif %}
+      <ol class="tracks compact">
+        {% for s in a.songs %}{{ song_row(s) }}{% endfor %}
+      </ol>
+      <a class="source-link" href="{{ a.musicbrainz_url }}" target="_blank" rel="noopener">See their MusicBrainz page ↗</a>
+    </article>
+    {% endfor %}
+  </div>
+  <p class="fine-print">Where artists are from comes from MusicBrainz. Songs come from iTunes, from an artist with the same name whose iTunes genre matches their MusicBrainz tags.</p>
+{% endif %}
