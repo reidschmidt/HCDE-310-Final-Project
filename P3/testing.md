@@ -38,7 +38,7 @@ Testing showed that users generally found Weather Tunes straightforward, but the
 
 ## 2. Run check
 
-*To be filled in by the team: who outside our team ran it on their own computer from the README, where they got stuck, and what we fixed.*
+Our friend Moe tested the website on his computer and it worked, he did not get stuck. We gave him the same link to the website that can be found in the README.
 
 ## 3. Tests
 
