@@ -45,6 +45,7 @@ Users can save playlists with a custom name. Saved playlists are stored in a loc
 We designed the app to provide helpful feedback when something goes wrong:
 
 - If a location is unclear or cannot be found, users receive an error message and can try a more specific location.
+- If Open-Meteo's weather forecast is unavailable or over its request limit, the app automatically uses MET Norway instead. If both fail, users are told to try again later, and the real error is written to the server's error log.
 - If a music preference cannot be matched, the app can display an explanation and related suggestions.
 - If iTunes is temporarily unavailable or receives too many requests, users are informed that they should try again later.
 - If MusicBrainz is unavailable, the main playlist can still load independently. Users can retry the local artist section.
@@ -138,7 +139,7 @@ With the virtual environment active, run:
 
    python -m pytest
 
-The tests in `test_app.py` use fake API data, so they run offline and don't use up the iTunes request limit.
+The tests in `test_app.py` use fake API data, so they run offline and don't use up the iTunes request limit. There are 32 checks covering location lookup, weather-to-mood rules, artist and genre matching, the Flask pages, saving and deleting playlists, and the MET Norway weather backup. The full list with pass/fail results is in [`testing.md`](testing.md).
 
 ### Deployment
 
