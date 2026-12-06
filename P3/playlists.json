@@ -193,5 +193,124 @@
         "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/23/e0/da/23e0dafb-1cc0-00ae-3bbf-03abd2371bef/mzaf_305686143076016770.plus.aac.p.m4a"
       }
     ]
+  },
+  {
+    "playlist_id": "bc850287",
+    "name": "My playlist",
+    "weather_condition": "overcast",
+    "city": "Port Angeles, Washington, United States",
+    "mood": "mellow",
+    "songs": [
+      {
+        "id": "669728223",
+        "title": "Blew",
+        "artist": "Nirvana",
+        "genre": "Alternative",
+        "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/66/84/bc/6684bc3e-5489-790c-3d7a-34077958a521/mzaf_3328555961553098218.plus.aac.p.m4a",
+        "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/71/fc/61/71fc6147-fa50-2e25-4e42-db8b45e345ab/Nirvana_Bleach_20th_1425px.jpg/300x300bb.jpg",
+        "url": "https://music.apple.com/us/album/blew/669728060?i=669728223&uo=4",
+        "reason": "By Nirvana",
+        "lead": "Nirvana"
+      },
+      {
+        "id": "1413921158",
+        "title": "Lithium",
+        "artist": "Nirvana",
+        "genre": "Alternative",
+        "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/d1/ef/c5/d1efc539-a81d-8ef7-0f10-f25538e8a1b7/mzaf_2693419008605196117.plus.aac.p.m4a",
+        "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/7b/58/c2/7b58c21a-2b51-2bb2-e59a-9bb9b96ad8c3/00602567924166.rgb.jpg/300x300bb.jpg",
+        "url": "https://music.apple.com/us/album/lithium/1413920644?i=1413921158&uo=4",
+        "reason": "By Nirvana",
+        "lead": "Nirvana"
+      },
+      {
+        "id": "1413920646",
+        "title": "You Know You're Right",
+        "artist": "Nirvana",
+        "genre": "Alternative",
+        "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/c5/20/6e/c5206e30-a552-0de6-ab5b-cf96fad39f1f/mzaf_15041934182999846779.plus.aac.p.m4a",
+        "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/7b/58/c2/7b58c21a-2b51-2bb2-e59a-9bb9b96ad8c3/00602567924166.rgb.jpg/300x300bb.jpg",
+        "url": "https://music.apple.com/us/album/you-know-youre-right/1413920644?i=1413920646&uo=4",
+        "reason": "By Nirvana",
+        "lead": "Nirvana"
+      },
+      {
+        "id": "1413921237",
+        "title": "Heart-Shaped Box",
+        "artist": "Nirvana",
+        "genre": "Alternative",
+        "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/41/26/6c/41266c3e-f43d-aea7-fe4d-a2d917fff4df/mzaf_16089707310186825136.plus.aac.p.m4a",
+        "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/7b/58/c2/7b58c21a-2b51-2bb2-e59a-9bb9b96ad8c3/00602567924166.rgb.jpg/300x300bb.jpg",
+        "url": "https://music.apple.com/us/album/heart-shaped-box/1413920644?i=1413921237&uo=4",
+        "reason": "By Nirvana",
+        "lead": "Nirvana"
+      },
+      {
+        "id": "1413921155",
+        "title": "Smells Like Teen Spirit",
+        "artist": "Nirvana",
+        "genre": "Alternative",
+        "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/2d/62/33/2d62330f-6c10-dc3a-3ac5-b995e40e111e/mzaf_14207912607352697560.plus.aac.p.m4a",
+        "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/7b/58/c2/7b58c21a-2b51-2bb2-e59a-9bb9b96ad8c3/00602567924166.rgb.jpg/300x300bb.jpg",
+        "url": "https://music.apple.com/us/album/smells-like-teen-spirit/1413920644?i=1413921155&uo=4",
+        "reason": "By Nirvana",
+        "lead": "Nirvana"
+      },
+      {
+        "id": "1440783790",
+        "title": "Something In The Way",
+        "artist": "Nirvana",
+        "genre": "Rock",
+        "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/a4/e0/94/a4e09484-97a9-1759-0586-30fdc97e7bc9/mzaf_6296980968696163428.plus.aac.p.m4a",
+        "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/95/fd/b9/95fdb9b2-6d2b-92a6-97f2-51c1a6d77f1a/00602527874609.rgb.jpg/300x300bb.jpg",
+        "url": "https://music.apple.com/us/album/something-in-the-way/1440783617?i=1440783790&uo=4",
+        "reason": "By Nirvana",
+        "lead": "Nirvana"
+      },
+      {
+        "id": "1440859612",
+        "title": "All Apologies",
+        "artist": "Nirvana",
+        "genre": "Alternative",
+        "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/09/af/91/09af9163-f85a-b85d-d638-71f442a65e2c/mzaf_15732394013627380669.plus.aac.p.m4a",
+        "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/e3/20/03/e32003a4-99bc-1c70-40ba-001882f35dba/00602537526840.rgb.jpg/300x300bb.jpg",
+        "url": "https://music.apple.com/us/album/all-apologies/1440858699?i=1440859612&uo=4",
+        "reason": "By Nirvana",
+        "lead": "Nirvana"
+      },
+      {
+        "id": "371772236",
+        "title": "Pictures of You",
+        "artist": "The Cure",
+        "genre": "Alternative",
+        "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/77/53/d1/7753d148-5ac0-a30a-ea15-ffc28a41f65c/mzaf_7745827417236995072.plus.aac.p.m4a",
+        "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/94/d2/ba/94d2bacf-07d7-df79-24a3-7fbf5207c848/081227981303.jpg/300x300bb.jpg",
+        "url": "https://music.apple.com/us/album/pictures-of-you/371772227?i=371772236&uo=4",
+        "reason": "Related alternative pick",
+        "lead": "The Cure"
+      },
+      {
+        "id": "1097863108",
+        "title": "Everything In Its Right Place",
+        "artist": "Radiohead",
+        "genre": "Alternative",
+        "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/c5/eb/e3/c5ebe37f-2f48-0daf-dfe3-2a138386925d/mzaf_12219830978364632777.plus.aac.p.m4a",
+        "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/bd/8e/13/bd8e1358-b367-a689-cb84-cebd0b067dc4/634904078263.png/300x300bb.jpg",
+        "url": "https://music.apple.com/us/album/everything-in-its-right-place/1097862870?i=1097863108&uo=4",
+        "reason": "Related alternative pick",
+        "lead": "Radiohead"
+      },
+      {
+        "id": "800132386",
+        "title": "Bigmouth Strikes Again",
+        "artist": "The Smiths",
+        "genre": "Alternative",
+        "preview": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/db/76/d5/db76d58b-74a8-6356-96bb-0261ff2dc052/mzaf_17458716525709998670.plus.aac.p.m4a",
+        "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/1a/e8/70/1ae870c3-b402-096b-c4c4-8022af5a2ed9/745099189662.jpg/300x300bb.jpg",
+        "url": "https://music.apple.com/us/album/bigmouth-strikes-again/800092985?i=800132386&uo=4",
+        "reason": "Related alternative pick",
+        "lead": "The Smiths"
+      }
+    ]
   }
 ]
