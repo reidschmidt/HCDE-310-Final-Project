@@ -1,6 +1,8 @@
+import math
 import time
 import unicodedata
-from datetime import datetime
+from datetime import datetime, timezone
+from zoneinfo import ZoneInfo
 
 import requests
 
@@ -162,6 +164,7 @@ def find_place(query):
         "label": _label(best),
         "lat": best["latitude"],
         "lon": best["longitude"],
+        "timezone": best.get("timezone") or "",
         # True when this is the biggest place with this name (MusicBrainz
         # only knows area names, so we're stricter for smaller namesakes)
         "is_primary": bool(same_name) and same_name[0] is best,
@@ -171,7 +174,19 @@ def find_place(query):
 
 def get_weather(place):
     """Place dict (from find_place) -> weather dict for those coordinates.
-    Raises on network errors; app.py catches those."""
+    Uses Open-Meteo; if it refuses (for example its free per-IP limit is used
+    up on PythonAnywhere's shared IP), falls back to MET Norway.
+    Raises on network errors if both fail; app.py catches those."""
+    try:
+        return _open_meteo_weather(place)
+    except (requests.RequestException, KeyError, ValueError) as first_error:
+        try:
+            return _met_norway_weather(place)
+        except (requests.RequestException, KeyError, ValueError, IndexError):
+            raise first_error
+
+
+def _open_meteo_weather(place):
     data = get_json("https://api.open-meteo.com/v1/forecast", {
         "latitude": place["lat"],
         "longitude": place["lon"],
@@ -190,5 +205,70 @@ def get_weather(place):
         "precipitation": current["precipitation"],
         "condition": WEATHER_CODES.get(current["weather_code"], "unknown"),
         "is_day": current["is_day"] == 1,
+        "local_time": local_time,
+    }
+
+
+# ---------- backup: MET Norway (free, worldwide, no key) ----------
+
+MET_HEADERS = {"User-Agent": "WeatherTunesStudentApp/1.1 (student class project)"}
+
+
+def _met_condition(symbol):
+    """MET symbol like 'lightrainshowers_night' -> one of our condition words."""
+    s = symbol.split("_")[0]
+    if "thunder" in s:
+        return "thunderstorm"
+    simple = {"clearsky": "clear", "fair": "mostly clear", "partlycloudy": "partly cloudy",
+              "cloudy": "overcast", "fog": "foggy"}
+    if s in simple:
+        return simple[s]
+    if "sleet" in s:
+        return "freezing rain"
+    if "snow" in s:
+        return "heavy snow" if s.startswith("heavy") else "snow showers" if "showers" in s else "snow"
+    if "rain" in s:
+        if "showers" in s:
+            return "heavy rain showers" if s.startswith("heavy") else "rain showers"
+        return "heavy rain" if s.startswith("heavy") else "drizzle" if s.startswith("light") else "rain"
+    return "unknown"
+
+
+def _sun_is_up(lat, lon, when):
+    """Rough sun position (good to a few minutes) for day/night."""
+    n = when.timetuple().tm_yday
+    decl = math.radians(23.44) * math.sin(2 * math.pi * (284 + n) / 365)
+    hours = when.hour + when.minute / 60 + lon / 15  # local solar time
+    angle = math.radians(15 * (hours - 12))
+    lat_r = math.radians(lat)
+    elevation = math.asin(math.sin(lat_r) * math.sin(decl)
+                          + math.cos(lat_r) * math.cos(decl) * math.cos(angle))
+    return math.degrees(elevation) > -0.83
+
+
+def _met_norway_weather(place):
+    data = get_json("https://api.met.no/weatherapi/locationforecast/2.0/compact", {
+        "lat": round(place["lat"], 4), "lon": round(place["lon"], 4),
+    }, headers=MET_HEADERS, cache=False)
+    now = data["properties"]["timeseries"][0]["data"]
+    next_hour = now.get("next_1_hours") or now.get("next_6_hours") or {}
+    symbol = next_hour.get("summary", {}).get("symbol_code", "")
+    utc_now = datetime.now(timezone.utc)
+    if symbol.endswith("_day"):
+        is_day = True
+    elif symbol.endswith(("_night", "_polartwilight")):
+        is_day = False
+    else:
+        is_day = _sun_is_up(place["lat"], place["lon"], utc_now)
+    try:
+        local_time = utc_now.astimezone(ZoneInfo(place["timezone"])).strftime("%I:%M %p").lstrip("0")
+    except Exception:  # unknown time zone, or no time zone data on this computer
+        local_time = ""
+    return {
+        "city": place["label"],
+        "temp": round(now["instant"]["details"]["air_temperature"] * 9 / 5 + 32),
+        "precipitation": next_hour.get("details", {}).get("precipitation_amount", 0),
+        "condition": _met_condition(symbol),
+        "is_day": is_day,
         "local_time": local_time,
     }

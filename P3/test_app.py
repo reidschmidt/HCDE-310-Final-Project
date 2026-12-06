@@ -200,3 +200,33 @@ def test_save_and_delete_playlist(client):
 
     client.post(f"/delete/{saved[0]['playlist_id']}")
     assert storage.load_playlists() == []
+
+
+# ---------- 5. Backup weather service ----------
+
+def test_weather_falls_back_to_met_norway(monkeypatch):
+    """If Open-Meteo refuses (e.g. its free limit is used up), MET Norway is used."""
+    import requests
+
+    def fake_get_json(url, params, **kwargs):
+        if "open-meteo" in url:
+            raise requests.HTTPError("429 Too Many Requests")
+        return {"properties": {"timeseries": [{"data": {
+            "instant": {"details": {"air_temperature": 10.0}},
+            "next_1_hours": {"summary": {"symbol_code": "lightrainshowers_night"},
+                             "details": {"precipitation_amount": 0.4}}}}]}}
+    monkeypatch.setattr(weather, "get_json", fake_get_json)
+    place = {"label": "Seattle, Washington, United States", "lat": 47.6, "lon": -122.3,
+             "timezone": "America/Los_Angeles"}
+    w = weather.get_weather(place)
+    assert w["temp"] == 50                      # 10°C -> 50°F
+    assert w["condition"] == "rain showers"
+    assert w["is_day"] is False
+
+
+@pytest.mark.parametrize("symbol, condition", [
+    ("clearsky_day", "clear"), ("cloudy", "overcast"), ("heavyrainandthunder", "thunderstorm"),
+    ("lightsnow", "snow"), ("fog", "foggy"), ("lightrain", "drizzle"),
+])
+def test_met_symbols_map_to_our_conditions(symbol, condition):
+    assert weather._met_condition(symbol) == condition

@@ -67,7 +67,7 @@ We use the iTunes Search API to find songs, artists, album artwork, and availabl
 
 MusicBrainz is our additional depth resource. We use its artist and area information to identify musicians associated with a selected city or region. We then check potential matches against iTunes to reduce incorrect artist matches. This powers the separate Sounds From Your Location feature.
 
-All three resources are free to access and do not require API keys.
+All three resources are free to access and do not require API keys. If Open-Meteo's forecast is unavailable or over its free request limit, the app gets the current weather from MET Norway (api.met.no) instead.
 
 ### JSON Storage
 
@@ -94,7 +94,7 @@ This allows users to revisit saved playlists without needing a database or accou
 
 1. Clone the repository:
 
-   git clone <your-repository-url>
+   git clone https://github.com/reidschmidt/HCDE-310-Final-Project.git
 
 2. Navigate into the project folder containing `app.py`:
 
@@ -126,7 +126,7 @@ This allows users to revisit saved playlists without needing a database or accou
 
    http://127.0.0.1:5000
 
-No `.env` file is required to run the application. See `P3/.env.example` for the optional `MUSICBRAINZ_CONTACT` setting.
+No `.env` file is required to run the application. See `.env.example` for the optional `MUSICBRAINZ_CONTACT` setting.
 
 ### Running the Tests
 
@@ -140,14 +140,14 @@ The tests in `test_app.py` use fake API data, so they run offline and don't use 
 
 Weather Tunes includes instructions for deployment through PythonAnywhere. Deployment allows users to access the application online through a public URL rather than running it locally. The deployment instructions and WSGI configuration are included in:
 
-- `P3/deploy.md`
-- `P3/pythonanywhere_wsgi.py`
+- `deploy.md`
+- `pythonanywhere_wsgi.py`
 
-**Deployed application:** Not yet deployed / add the PythonAnywhere URL once deployment is confirmed.
+**Deployed application:** https://jaydenasianlow.pythonanywhere.com
 
 ## Hand-Written vs. AI-Generated Work
 
-We made the project decisions, selected the APIs, planned the features, and conducted user testing. AI tools wrote the code, debugged, and made code improvements. More details about how AI was used specifically are documented in [`P3/ai_use.md`](P3/ai_use.md).
+We made the project decisions, chose the APIs, planned the features and ran user testing, while AI tools wrote and debugged most of the code (details in [`ai_use.md`](ai_use.md)).
 
 ## Limitations
 

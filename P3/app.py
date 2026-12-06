@@ -49,7 +49,16 @@ def generate():
     except music.MusicServiceBusy:
         return home_with_error("iTunes is getting too many requests from us right now. "
                                "Wait about a minute, then try again.", city, genre)
+    except requests.HTTPError as e:
+        # log the real cause so it shows up in PythonAnywhere's error log
+        app.logger.exception("API error while generating a playlist")
+        if e.response is not None and e.response.status_code == 429:
+            return home_with_error("The weather service has hit its request limit for our server. "
+                                   "Please try again later.", city, genre)
+        return home_with_error("The weather or music service isn't responding right now. "
+                               "Try again in a minute.", city, genre)
     except (requests.RequestException, KeyError, ValueError):
+        app.logger.exception("API error while generating a playlist")
         return home_with_error("The weather or music service isn't responding right now. "
                                "Check your internet connection and try again in a minute.", city, genre)
     if not result["songs"]:

@@ -16,25 +16,29 @@ We're a pair of design students in HCDE 310, learning Python and Flask.
 - Do not assume we understand unfamiliar Python, Flask, API, or Git concepts. Explain them when they are relevant.
 
 ## Our project
-We're building a music discovery app for UW students who listen to music throughout the day while walking around campus, commuting, studying, or relaxing.
+Weather Tunes (in `P3/`) is a Flask app for UW students who listen to music throughout the day. A user enters a location ("Seattle, WA, USA") and an optional genre or artist. The app gets the current weather there, picks a mood, and builds a playlist of about 10 songs with 30-second previews. A separate "Sounds From Your Location" section lists artists from that place. It is deployed at https://jaydenasianlow.pythonanywhere.com.
 
-The app uses a user's current weather conditions and time of day to suggest a mood, then recommends songs that match that atmosphere. Users should also be able to customize their mood or music preferences and save favorite songs or playlists.
+External APIs (all free, no keys):
+- **Open-Meteo:** geocoding (city/state/country to coordinates) and current weather. If the forecast call fails or hits its free limit, we fall back to **MET Norway** (api.met.no).
+- **iTunes Search API:** songs, artwork and preview URLs. Limit is about 20 requests a minute, so responses are cached.
+- **MusicBrainz:** artists by area, for "Sounds From Your Location". Limit is 1 request a second and it needs a User-Agent.
 
-Our project uses three external APIs:
+Files:
+- `app.py`: Flask routes (`/`, `/generate`, `/local-sounds`, `/save`, `/saved`, `/delete/<id>`) and friendly error messages.
+- `weather.py`: location lookup (`find_place`), weather (`get_weather`) and the shared `get_json` helper with a cache.
+- `playlist.py`: weather to mood (`pick_mood`) and background photo.
+- `catalog.py`: genres with aliases and artists, moods, and photo credits.
+- `music.py`: iTunes searches and `build_playlist`, which respects the requested artist or genre.
+- `local_music.py`: MusicBrainz lookup checked against iTunes.
+- `storage.py` and `playlists.json`: saved playlists (`playlist_id`, `name`, `city`, `weather_condition`, `mood`, `songs`).
+- `templates/`, `static/style.css`, `static/player.js` (one shared audio player, so only one preview plays at a time).
+- `test_app.py`: pytest checks using fake API data. Run with `python -m pytest`.
 
-- **Open-Meteo:** Retrieves current weather conditions, temperature, precipitation, weather codes, and time information. It does not require an API key for our intended use.
-- **iTunes Search API:** Searches for songs based on terms generated from the suggested mood. It does not require an API key. We use the returned song title, artist, album, genre, and track URL.
-- **YouTube Data API v3:** Searches for YouTube videos that match recommended songs. It requires an API key stored in our local `.env` file. Each `search.list` request costs 100 quota units, with a default daily quota of 10,000 units. We use returned video IDs to create embedded YouTube players rather than downloading audio.
-
-The Python backend will handle API requests, weather-to-mood recommendations, music searches, and saving user information. The frontend will let users view recommendations, interact with songs, customize preferences, and access saved music.
-
-## Not decided yet
-- Final app name and visual design.
-- The complete weather and time-of-day rules used to determine suggested moods.
-- The exact mood-to-search-term mappings and recommendation logic.
-- The final JSON structure for saved songs, playlists, and user preferences.
-- The final Flask routes and division of responsibilities between backend and frontend files.
-- Final user testing participants, testing schedule, and success criteria.
+## Decided
+- Name and look: "Weather Tunes", plain flat design with real weather photos as backgrounds (no gradients or emoji).
+- Moods come from condition, temperature and day/night. The user's genre or artist always wins over the mood.
+- No accounts. Saved playlists live in `playlists.json`.
+- Changes from our 4 user tests are listed in `P3/testing.md`.
 
 ## Wrap up
 When we say "wrap up": add an entry to ai_use.md with the date and the files and functions you wrote or changed, one line each, starting with "AI draft: check me." Leave "Reflection:" blank. Suggest a commit message. Don't commit until we say yes.
