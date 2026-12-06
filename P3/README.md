@@ -1,43 +1,163 @@
 # Weather Tunes
 
-Type a city and Weather Tunes checks the weather there right now, picks a mood from it, and builds a playlist of about 10 songs with 30-second previews. You can add a genre or an artist ("grunge", "J. Cole") to steer it. A separate "Sounds From Your Location" section lists artists from that city.
+Weather Tunes is a Flask web application that creates music playlists based on the current weather in a user's selected location and their music preferences. Users enter a city, optionally provide a favorite genre or artist, and receive approximately 10 song recommendations with available 30 second previews. The app also includes a separate section for discovering artists connected to the user's location.
 
-**APIs (all free, no keys needed):** Open-Meteo (geocoding and weather), iTunes Search (songs and previews), MusicBrainz (where artists are from).
+## Who It's For
 
-## Run it on your laptop
+Weather Tunes is designed for UW students who listen to music throughout the day, including while walking to class, studying, or relaxing. These students often rely on familiar artists and playlists, making it difficult to discover new music that fits their current mood, activities, or surroundings. Searching through music manually can also take time, and existing music discovery tools do not necessarily connect recommendations to local weather. Weather Tunes addresses this problem by combining weather information and music discovery into one experience.
 
-1. Clone the repo, then `cd` into the folder that holds `app.py`.
-2. `python3 -m venv .venv` (Windows: `python -m venv .venv`)
-3. `source .venv/bin/activate` (Windows: `.venv\Scripts\activate`)
-4. `pip install -r requirements.txt`
-5. `python app.py`, then open http://127.0.0.1:5000
+## What Users Get
 
-No `.env` file is needed. See [.env.example](.env.example) for one optional setting.
+Weather Tunes brings together information from multiple sources to create a more personalized music discovery experience.
 
-**Run the tests:** `python -m pytest`. They use fake API data, so they work offline.
+Users can:
 
-**If something goes wrong**
-- *"iTunes is getting too many requests"*: iTunes allows about 20 requests a minute. Wait a minute and try again.
-- *"MusicBrainz is busy"* in the location section: press **Try again**. The playlist above still works.
-- Saved playlists are stored in `playlists.json` in this folder.
+- Generate a playlist of approximately 10 songs based on the current weather in a selected city.
+- Enter an optional favorite genre or artist to influence their recommendations.
+- View the current temperature, weather conditions, and the mood selected for their playlist.
+- Listen to available 30 second song previews, shuffle recommendations, and find more songs like a particular recommendation.
+- Save playlists and return to them later.
+- Discover artists associated with their selected location through a separate **Sounds From Your Location** section.
 
-## Deploy it on PythonAnywhere
+Instead of checking the weather in one tab and searching for music in another, Weather Tunes combines these experiences. It also connects local artist discovery to the user's selected location, providing an additional way to explore music.
 
-Every API this app uses is on PythonAnywhere's free-account [allowlist](https://www.pythonanywhere.com/whitelist/), so a free account works.
+## Design Choices and Why
 
-In the steps below, replace `yourname` with your PythonAnywhere username, and `weather-tunes` with the path to the folder holding `app.py` after you clone (for example `HCDE-310-Final-Project/P3`).
+### Platform and Timing
 
-1. Make a free (Beginner) account at pythonanywhere.com. Your app will live at `yourname.pythonanywhere.com`.
-2. **Consoles tab → Bash:** `git clone <your repo URL>`
-3. **Same console:** `cd weather-tunes`, then `python3 -m venv .venv`, `source .venv/bin/activate`, `pip install -r requirements.txt`. Run `python3 --version` and note the version.
-4. **Web tab → Add a new web app → Manual configuration**, and pick that same Python version (3.10 or newer).
-5. On the Web tab, set **Source code** and **Working directory** to `/home/yourname/weather-tunes`, and **Virtualenv** to `/home/yourname/weather-tunes/.venv`.
-6. Open the **WSGI configuration file** (link on the Web tab), delete what's there, and paste the contents of [pythonanywhere_wsgi.py](pythonanywhere_wsgi.py). Change the `path` line to your folder.
-7. Click **Reload**, then open `yourname.pythonanywhere.com` and generate a playlist.
+We chose to build Weather Tunes as a Flask web application so users can interact with it through a browser. The application runs locally during development and can be deployed to PythonAnywhere for public access. Users do not need to install a separate application or create an account.
+Weather Tunes generates recommendations when users submit a city and optional music preference, making the experience available whenever they want to discover music.
 
-**Broken?** Open the **error log** on the Web tab and read it from the bottom up.
-- `ModuleNotFoundError`: the virtualenv path in step 5 is wrong, or step 3's `pip install` didn't run inside the `.venv`.
-- `ImportError: cannot import name 'app'`: the `path` in the WSGI file doesn't point to the folder holding `app.py`.
-- A page that loads but always shows "service isn't responding": check the error log for a `403` or `ProxyError` (an API was blocked).
+### Personalization
 
-**Updating after you push changes:** in a Bash console, `cd weather-tunes`, then `git pull`, then click **Reload** on the Web tab.
+The location determines the weather data used to select a playlist mood. Users can also enter a favorite genre or artist to guide the recommendations. Keeping this field optional allows users to either explore music based on weather alone or have more control over the results.
+
+### Separate Local Music Discovery
+
+We added a separate section called **Sounds From Your Location** to highlight artists connected to the selected city or region. This feature uses MusicBrainz information about artists' locations and checks their music against iTunes. Keeping it separate prevents local artist discovery from interfering with the main weather based playlist. This feature was added after our testing sessions.
+
+### Saving Information
+
+Users can save playlists with a custom name. Saved playlists are stored in a local `playlists.json` file, allowing users to revisit or delete them later. The app does not require user accounts or store personal profiles.
+
+### Handling Errors
+
+We designed the app to provide helpful feedback when something goes wrong:
+
+- If a location is unclear or cannot be found, users receive an error message and can try a more specific location.
+- If a music preference cannot be matched, the app can display an explanation and related suggestions.
+- If iTunes is temporarily unavailable or receives too many requests, users are informed that they should try again later.
+- If MusicBrainz is unavailable, the main playlist can still load independently. Users can retry the local artist section.
+- If no local artists can be verified, the section explains that no matching results were found.
+- Songs without available previews are labeled, and users can still view the song information.
+
+## Technical Choices and Why
+
+Weather Tunes uses three external resources:
+
+### 1. Open-Meteo — Geocoding and Weather
+
+We use Open-Meteo to convert a user's location into geographic coordinates and retrieve current weather information. This allows the app to support different cities rather than relying on a single hardcoded location. Temperature, weather conditions, and day or night information help determine the playlist mood.
+
+### 2. iTunes Search API — Music Recommendations
+
+We use the iTunes Search API to find songs, artists, album artwork, and available preview URLs. It allows users to explore music without requiring an API key. We also use it to verify artists found through MusicBrainz and retrieve their songs.
+
+### 3. MusicBrainz — Location Based Artist Discovery
+
+MusicBrainz is our additional depth resource. We use its artist and area information to identify musicians associated with a selected city or region. We then check potential matches against iTunes to reduce incorrect artist matches. This powers the separate Sounds From Your Location feature.
+
+All three resources are free to access and do not require API keys.
+
+### JSON Storage
+
+We use `playlists.json` to store playlists that users choose to save. Each saved playlist includes:
+
+- `playlist_id`: Unique identifier for the playlist.
+- `name`: User-selected playlist name.
+- `city`: Location used to generate the playlist.
+- `weather_condition`: Weather when the playlist was generated.
+- `mood`: Mood selected from the weather information.
+- `songs`: List of recommended songs and their available information.
+
+This allows users to revisit saved playlists without needing a database or account system.
+
+## How to Run It
+
+### Requirements
+
+- Python 3.10 or newer.
+- Git.
+- An internet connection to access the external APIs.
+
+### Setup
+
+1. Clone the repository:
+
+   git clone <your-repository-url>
+
+2. Navigate into the project folder containing `app.py`:
+
+   cd HCDE-310-Final-Project/P3
+
+3. Create a virtual environment:
+
+   python -m venv .venv
+
+4. Activate the virtual environment.
+
+   **Windows:**
+
+   .venv\Scripts\activate
+
+   **Mac/Linux:**
+
+   source .venv/bin/activate
+
+5. Install the required packages:
+
+   pip install -r requirements.txt
+
+6. Run the application:
+
+   python app.py
+
+7. Open the application in your browser:
+
+   http://127.0.0.1:5000
+
+No `.env` file is required to run the application. See `P3/.env.example` for the optional `MUSICBRAINZ_CONTACT` setting.
+
+### Running the Tests
+
+With the virtual environment active, run:
+
+   python -m pytest
+
+The tests in `test_app.py` use fake API data, so they run offline and don't use up the iTunes request limit.
+
+### Deployment
+
+Weather Tunes includes instructions for deployment through PythonAnywhere. Deployment allows users to access the application online through a public URL rather than running it locally. The deployment instructions and WSGI configuration are included in:
+
+- `P3/deploy.md`
+- `P3/pythonanywhere_wsgi.py`
+
+**Deployed application:** Not yet deployed / add the PythonAnywhere URL once deployment is confirmed.
+
+## Hand-Written vs. AI-Generated Work
+
+We made the project decisions, selected the APIs, planned the features, and conducted user testing. AI tools wrote the code, debugged, and made code improvements. More details about how AI was used specifically are documented in [`P3/ai_use.md`](P3/ai_use.md).
+
+## Limitations
+
+1. **Music recommendation accuracy:** Some recommendations may not perfectly match a user's requested artist, genre, or weather mood. Music search results and genre information depend on what iTunes provides.
+2. **Similar weather, similar playlists:** Different cities with similar weather and day/night conditions can receive similar mood selections and music recommendations.
+3. **Limited song previews:** Not every song returned by iTunes has an available preview, so some songs cannot be played directly in the app.
+4. **Incomplete local artist information:** MusicBrainz does not contain complete information for every artist or location. Some cities may return few or no local artists, and the service can also be temporarily unavailable due to rate limits.
+
+## Next Steps
+
+1. **Improve artist and genre matching:** User testing showed that some specific artist and genre requests did not return the expected songs. We would continue improving search accuracy so recommendations better reflect the user's actual input, especially for specific artists and genres.
+2. **Make recommendations more distinct:** Testers noticed that different cities could produce similar playlists when they shared similar weather or time conditions. We would improve the mood and recommendation system to create more variety while still reflecting local weather.
+3. **Expand local music discovery:** We would improve the range of artists found through MusicBrainz and make it easier to discover more musicians connected to a user's location.
