@@ -1,34 +1,34 @@
 {% extends "base.html" %}
 {% from "_macros.html" import song_row %}
+{% set bg_theme = "cloudy" %}
 {% block title %}Saved playlists · Weather Tunes{% endblock %}
 {% block content %}
-<section class="page-head">
+<section class="intro on-photo">
   <h1>Saved playlists</h1>
-  <p class="muted">Playlists you've saved. Press ▶ to hear a preview again.</p>
+  <p>Playlists you've saved. Press play to hear a preview again.</p>
 </section>
 
 {% for p in playlists %}
-<section class="card saved-card">
-  <header class="saved-head">
+<section class="panel">
+  <div class="panel-head">
     <div>
-      <h2>{{ p.name }}</h2>
-      <p class="muted">📍 {{ p.city }} · {{ p.weather_condition }} · {{ p.mood }}</p>
+      <h2 class="panel-title">{{ p.name }}</h2>
+      <p class="muted">{{ p.city }} · {{ p.weather_condition }} · {{ p.mood }}</p>
     </div>
     <form action="{{ url_for('delete', playlist_id=p.playlist_id) }}" method="post"
           data-confirm="Delete “{{ p.name }}”? This can’t be undone." onsubmit="return confirm(this.dataset.confirm);">
-      <button class="btn btn-danger-ghost">Delete</button>
+      <button class="btn btn-danger">Delete</button>
     </form>
-  </header>
+  </div>
   <ol class="tracks compact">
     {% for s in p.songs %}{{ song_row(s, loop.index) }}{% endfor %}
   </ol>
 </section>
 {% else %}
-<section class="card empty-state">
-  <span class="empty-icon">🎧</span>
-  <h2>Nothing saved yet</h2>
+<section class="panel">
+  <h2 class="panel-title">Nothing saved yet</h2>
   <p class="muted">Make a playlist for your weather, then press "Save playlist".</p>
-  <a class="btn btn-primary" href="{{ url_for('home') }}">Make a playlist</a>
+  <p><a class="btn btn-primary" href="{{ url_for('home') }}">Make a playlist</a></p>
 </section>
 {% endfor %}
 {% endblock %}

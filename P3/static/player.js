@@ -81,8 +81,8 @@
 
   npToggle.addEventListener("click", () => { if (current) toggle(current); });
 
-  audio.addEventListener("playing", () => { if (current) setState(current, "playing"); npToggle.classList.remove("paused"); npToggle.setAttribute("aria-label", "Pause"); });
-  audio.addEventListener("pause", () => { if (current) setState(current, "paused"); npToggle.classList.add("paused"); npToggle.setAttribute("aria-label", "Play"); });
+  audio.addEventListener("playing", () => { if (current) setState(current, "playing"); npToggle.textContent = "Pause"; });
+  audio.addEventListener("pause", () => { if (current) setState(current, "paused"); npToggle.textContent = "Play"; });
   audio.addEventListener("waiting", () => { if (current) setState(current, "loading"); });
   audio.addEventListener("error", () => { if (current && audio.src) markBroken(current); });
 
@@ -101,7 +101,7 @@
     let next = done.nextElementSibling;
     while (next && !next.dataset.preview) next = next.nextElementSibling;
     if (next) playTrack(next);
-    else { npToggle.classList.add("paused"); npBar.style.width = "0%"; }
+    else { npToggle.textContent = "Play"; npBar.style.width = "0%"; }
   });
 
   // Space bar toggles playback (unless typing in a box)

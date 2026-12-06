@@ -1,70 +1,63 @@
 {% extends "base.html" %}
+{% set bg_theme = "breezy" %}
 {% block body_class %}page-home{% endblock %}
 {% block content %}
-<section class="hero">
-  <p class="eyebrow">Weather-powered playlists</p>
-  <h1>Music that matches <span class="grad">your sky.</span></h1>
-  <p class="lede">Weather Tunes checks the weather where you are right now, picks a mood from it,
-    and builds you a playlist of about 10 song recommendations, with a 30-second preview of each.</p>
+<section class="intro on-photo">
+  <h1>Music for the weather outside.</h1>
+  <p>Tell us where you are. We check the weather there right now, pick a mood from it,
+    and put together about 10 songs you can preview for 30 seconds each.</p>
 </section>
 
-<ol class="steps" aria-label="How it works">
-  <li><span class="step-icon">📍</span><div><strong>Tell us where you are</strong><span>Any city in the world</span></div></li>
-  <li><span class="step-icon">🌦️</span><div><strong>We read the weather</strong><span>Rain, sun, snow, day or night</span></div></li>
-  <li><span class="step-icon">🎧</span><div><strong>You get a playlist</strong><span>Preview, shuffle and save it</span></div></li>
-</ol>
-
-<form class="card form-card" action="{{ url_for('generate') }}" method="get" id="playlist-form" novalidate>
+<form class="panel form-panel" action="{{ url_for('generate') }}" method="get" id="playlist-form" novalidate>
   {% if error %}
   <div class="alert" role="alert">
-    <strong>Something needs fixing</strong>
     <p>{{ error }}</p>
     {% if suggestions %}
-      <div class="chips">
-        {% for s in suggestions %}<a class="chip chip-link" href="{{ url_for('generate', city=s, genre=genre) }}">{{ s }}</a>{% endfor %}
-      </div>
+      <p class="alert-links">
+        {% for s in suggestions %}<a href="{{ url_for('generate', city=s, genre=genre) }}">{{ s }}</a>{{ " · " if not loop.last }}{% endfor %}
+      </p>
     {% endif %}
   </div>
   {% endif %}
 
   <div class="field">
     <label for="city">Where are you listening?</label>
-    <p class="hint">Add the state or country so we find the right place, e.g. "Seattle, WA, USA".</p>
     <input id="city" name="city" value="{{ city }}" placeholder="Seattle, WA, USA" autocomplete="address-level2" required>
-    <div class="chips" aria-label="Location examples">
-      <button type="button" class="chip" data-fill="city">Seattle, WA, USA</button>
-      <button type="button" class="chip" data-fill="city">Budapest, Hungary</button>
-      <button type="button" class="chip" data-fill="city">Mexico City, Mexico</button>
-    </div>
+    <p class="hint">Add the state or country so we find the right place.
+      Try <button type="button" class="example" data-fill="city">Seattle, WA, USA</button>,
+      <button type="button" class="example" data-fill="city">Budapest, Hungary</button> or
+      <button type="button" class="example" data-fill="city">Mexico City, Mexico</button>.</p>
   </div>
 
   <div class="field">
-    <label for="genre">What music do you like? <span class="optional">Optional</span></label>
-    <p class="hint">A genre or an artist: grunge, indie, J. Cole, or anyone else. Leave it empty and the weather picks everything.</p>
+    <label for="genre">What music do you like? <span class="optional">(optional)</span></label>
     <input id="genre" name="genre" value="{{ genre }}" placeholder="Grunge, indie, J. Cole, or a specific artist">
-    <div class="chips" aria-label="Music examples">
-      <button type="button" class="chip" data-fill="genre">Grunge</button>
-      <button type="button" class="chip" data-fill="genre">Indie</button>
-      <button type="button" class="chip" data-fill="genre">J. Cole</button>
-      <button type="button" class="chip" data-fill="genre">Peso Pluma</button>
-    </div>
+    <p class="hint">A genre or an artist. Leave it empty and the weather picks everything.
+      Try <button type="button" class="example" data-fill="genre">Grunge</button>,
+      <button type="button" class="example" data-fill="genre">J. Cole</button> or
+      <button type="button" class="example" data-fill="genre">Peso Pluma</button>.</p>
   </div>
 
-  <button class="btn btn-primary btn-big" id="submit-btn">
+  <button class="btn btn-primary btn-wide" id="submit-btn">
     <span class="btn-text">Generate My Playlist</span>
-    <span class="btn-loading"><span class="spinner"></span> Checking the sky and finding songs…</span>
+    <span class="btn-loading">Checking the weather and finding songs…</span>
   </button>
-  <p class="fine-print">No sign-up. You'll get a playlist of song recommendations, plus artists from your area.</p>
+
+  <ol class="how">
+    <li><strong>Where:</strong> we look up the current weather and local time for your city.</li>
+    <li><strong>Mood:</strong> rain, sun, snow, temperature and day or night decide the mood.</li>
+    <li><strong>Songs:</strong> you get a playlist you can preview, shuffle and save, plus artists from your area.</li>
+  </ol>
 </form>
 {% endblock %}
 
 {% block scripts %}
 <script>
-  // Example chips fill in the box they belong to
-  document.querySelectorAll("[data-fill]").forEach(chip => {
-    chip.addEventListener("click", () => {
-      const input = document.getElementById(chip.dataset.fill);
-      input.value = chip.textContent.trim();
+  // Example names fill in the box they belong to
+  document.querySelectorAll("[data-fill]").forEach(link => {
+    link.addEventListener("click", () => {
+      const input = document.getElementById(link.dataset.fill);
+      input.value = link.textContent.trim();
       input.focus();
     });
   });

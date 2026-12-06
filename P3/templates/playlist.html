@@ -1,59 +1,49 @@
 {% extends "base.html" %}
 {% from "_macros.html" import song_row %}
+{% set bg_theme = mood.photo %}
 {% block title %}{{ mood.name|capitalize }} in {{ place.name }} · Weather Tunes{% endblock %}
-{% block body_class %}page-playlist theme-{{ mood.theme }}{% endblock %}
+{% block body_class %}page-playlist{{ " is-night" if not w.is_day }}{% endblock %}
 {% block content %}
 
-<section class="weather-card theme-{{ mood.theme }}">
-  <div class="wc-top">
-    <div>
-      <p class="wc-place">📍 {{ place.label }}</p>
-      {% if place.alternatives %}
-        <p class="wc-alt">Not the right place? Try
-          {% for alt in place.alternatives %}<a href="{{ url_for('generate', city=alt, genre=genre) }}">{{ alt }}</a>{{ ", " if not loop.last }}{% endfor %}
-        </p>
-      {% endif %}
-    </div>
-    <span class="wc-time">{{ "Day" if w.is_day else "Night" }}{% if w.local_time %} · {{ w.local_time }}{% endif %}</span>
+<section class="weather on-photo">
+  <p class="weather-place">{{ place.label }}</p>
+  <div class="weather-now">
+    <span class="weather-temp">{{ w.temp }}°F</span>
+    <span class="weather-cond">{{ w.condition|capitalize }}, {{ "day" if w.is_day else "night" }}{% if w.local_time %} ({{ w.local_time }} local time){% endif %}</span>
   </div>
-  <div class="wc-main">
-    <span class="wc-icon" aria-hidden="true">{{ mood.icon }}</span>
-    <div>
-      <div class="wc-temp">{{ w.temp }}°<span>F</span></div>
-      <div class="wc-cond">{{ w.condition|capitalize }}</div>
-    </div>
-  </div>
-  <div class="wc-mood">
-    <span class="mood-pill">Mood: {{ mood.name }}</span>
-  </div>
+  <p class="weather-mood">Mood: <strong>{{ mood.name }}</strong></p>
+  {% if place.alternatives %}
+    <p class="weather-alt">Not the right place? Try
+      {% for alt in place.alternatives %}<a href="{{ url_for('generate', city=alt, genre=genre) }}">{{ alt }}</a>{{ ", " if not loop.last }}{% endfor %}.
+    </p>
+  {% endif %}
 </section>
 
-<section class="card why-card">
-  <h2>Why these songs?</h2>
+<section class="panel">
+  <h2 class="panel-title">Why these songs?</h2>
   <p>{{ mood.why }}</p>
   {% for line in result.summary %}<p>{{ line }}</p>{% endfor %}
   {% if result.notice %}
-    <div class="alert alert-soft">
+    <div class="alert alert-warn">
       <p>{{ result.notice }}</p>
       {% if result.suggestions %}
-        <p class="alert-sub">Did you mean:</p>
-        <div class="chips">
-          {% for s in result.suggestions %}<a class="chip chip-link" href="{{ url_for('generate', city=city, genre=s) }}">{{ s }}</a>{% endfor %}
-        </div>
+        <p class="alert-links">Did you mean:
+          {% for s in result.suggestions %}<a href="{{ url_for('generate', city=city, genre=s) }}">{{ s }}</a>{{ " · " if not loop.last }}{% endfor %}
+        </p>
       {% endif %}
     </div>
   {% endif %}
 </section>
 
-<section class="playlist-section">
-  <div class="section-head">
+<section class="panel">
+  <div class="panel-head">
     <div>
-      <h2>Your playlist</h2>
-      <p class="muted">{{ songs|length }} songs · press ▶ to hear a 30-second preview</p>
+      <h2 class="panel-title">Your playlist</h2>
+      <p class="muted">{{ songs|length }} songs. Press play to hear a 30-second preview.</p>
     </div>
     <div class="actions">
-      <a class="btn btn-ghost" href="{{ url_for('generate', city=city, genre=genre) }}" title="Same weather, different picks">⟳ Shuffle</a>
-      <a class="btn btn-ghost" href="{{ url_for('home') }}">New search</a>
+      <a class="btn" href="{{ url_for('generate', city=city, genre=genre) }}" title="Same weather, different picks">Shuffle</a>
+      <a class="btn" href="{{ url_for('home') }}">New search</a>
     </div>
   </div>
 
@@ -61,7 +51,7 @@
     {% for s in songs %}{{ song_row(s, loop.index, city) }}{% endfor %}
   </ol>
 
-  <form action="{{ url_for('save') }}" method="post" class="card save-card">
+  <form action="{{ url_for('save') }}" method="post" class="save-form">
     <label for="pl-name">Save this playlist</label>
     <div class="save-row">
       <input id="pl-name" name="name" placeholder="{{ mood.name|capitalize }} in {{ place.name }}">
@@ -73,17 +63,13 @@
   </form>
 </section>
 
-<section class="local-section" id="local-section"
+<section class="panel" id="local-section"
   data-url="{{ url_for('local_sounds', name=place.name, region=place.region, county=place.county, country=place.country,
                        primary='1' if place.is_primary else '0', mood=mood.key, genre_key=result.genre_key or '') }}">
-  <div class="section-head">
-    <div>
-      <h2>Sounds From Your Location</h2>
-      <p class="muted">Artists connected to {{ place.name }}, separate from your weather playlist.</p>
-    </div>
-  </div>
+  <h2 class="panel-title">Sounds From Your Location</h2>
+  <p class="muted">Artists connected to {{ place.name }}. This is separate from your weather playlist.</p>
   <div id="local-body">
-    <div class="local-loading"><span class="spinner dark"></span> Looking up artists from {{ place.name }} on MusicBrainz…</div>
+    <p class="muted loading-note">Looking up artists from {{ place.name }} on MusicBrainz…</p>
   </div>
 </section>
 {% endblock %}
@@ -103,7 +89,7 @@
           if (!html.trim()) { section.hidden = true; return; }
           body.innerHTML = html;
         })
-        .catch(() => { body.innerHTML = '<p class="muted empty-note">Local artists are unavailable right now.</p>'; });
+        .catch(() => { body.innerHTML = '<p class="muted">Local artists are unavailable right now.</p>'; });
     }
     body.addEventListener("click", e => { if (e.target.closest("[data-retry-local]")) load(); });
     load();

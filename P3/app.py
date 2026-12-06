@@ -8,8 +8,15 @@ import music
 import playlist
 import storage
 import weather
+from catalog import PHOTOS
 
 app = Flask(__name__)
+
+
+@app.context_processor
+def background_photos():
+    """Lets every template pick a weather photo (and show its credit)."""
+    return {"photos": PHOTOS}
 
 
 def home_with_error(error, city="", genre="", suggestions=None):

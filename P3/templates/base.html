@@ -4,31 +4,36 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block title %}Weather Tunes{% endblock %}</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
-<body class="{% block body_class %}{% endblock %}">
-  <div class="sky" aria-hidden="true"></div>
-  <nav class="nav">
-    <a class="brand" href="{{ url_for('home') }}"><span class="brand-mark">♪</span> Weather Tunes</a>
-    <div class="nav-links">
+{# Child pages can set bg_theme (e.g. "rain") to choose the background photo #}
+{% set bg = photos.get(bg_theme or "breezy", photos["breezy"]) %}
+<body class="{% block body_class %}{% endblock %}"
+      style="background-image: url('{{ url_for('static', filename=bg.file) }}');">
+  <header class="site-header">
+    <a class="wordmark" href="{{ url_for('home') }}">Weather Tunes</a>
+    <nav>
       <a href="{{ url_for('home') }}" class="{{ 'active' if request.endpoint == 'home' }}">New playlist</a>
-      <a href="{{ url_for('saved') }}" class="{{ 'active' if request.endpoint == 'saved' }}">Saved</a>
-    </div>
-  </nav>
+      <a href="{{ url_for('saved') }}" class="{{ 'active' if request.endpoint == 'saved' }}">Saved playlists</a>
+    </nav>
+  </header>
+
   <main>{% block content %}{% endblock %}</main>
+
+  <footer class="site-footer">
+    Background photo by {{ bg.artist }}, <a href="{{ bg.source }}" target="_blank" rel="noopener">{{ bg.license }}, via Wikimedia Commons</a>.
+    Weather from Open-Meteo, songs from iTunes, local artists from MusicBrainz.
+  </footer>
 
   <!-- One shared player for the whole page, so only one preview plays at a time -->
   <div class="now-playing" id="now-playing" hidden>
     <img class="np-art" id="np-art" alt="">
     <div class="np-info">
-      <span class="np-label" id="np-label">Now playing · 30-second preview</span>
+      <span class="np-label">Now playing (30-second preview)</span>
       <strong id="np-title"></strong>
       <span id="np-artist"></span>
     </div>
-    <button type="button" class="np-toggle" id="np-toggle" aria-label="Pause"></button>
+    <button type="button" class="np-toggle" id="np-toggle" aria-label="Pause">Pause</button>
     <div class="np-progress"><span id="np-bar"></span></div>
   </div>
   <script src="{{ url_for('static', filename='player.js') }}"></script>

@@ -226,81 +226,107 @@ UPBEAT_TAGS = ["pop", "rock", "dance", "hip hop", "punk", "electronic", "funk", 
 
 MOODS = {
     "storm": {
-        "name": "stormy and dramatic", "energy": "energetic", "icon": "⛈️", "theme": "storm",
+        "name": "stormy and dramatic", "energy": "energetic", "theme": "storm",
         "because": "Thunder calls for big, dramatic songs with a lot of atmosphere.",
         "artists": ["Florence + The Machine", "Hozier", "Radiohead", "Muse", "Massive Attack", "Portishead", "Arctic Monkeys", "Woodkid"],
         "tags": ["alternative rock", "rock", "trip hop", "art rock", "metal"],
     },
     "rain_night": {
-        "name": "late-night rain", "energy": "calm", "icon": "🌧️", "theme": "rain-night",
+        "name": "late-night rain", "energy": "calm", "theme": "rain-night",
         "because": "Rain after dark suits slow, atmospheric songs.",
         "artists": ["Cigarettes After Sex", "Beach House", "The xx", "Frank Ocean", "Mazzy Star", "Rhye", "Daniel Caesar", "Bon Iver"],
         "tags": CALM_TAGS,
     },
     "rain_day": {
-        "name": "cozy and moody", "energy": "calm", "icon": "🌧️", "theme": "rain",
+        "name": "cozy and moody", "energy": "calm", "theme": "rain",
         "because": "A rainy day is made for warm, soft and a little melancholy songs.",
         "artists": ["Bon Iver", "Phoebe Bridgers", "Novo Amor", "Iron & Wine", "Daughter", "The National", "Hozier", "Gregory Alan Isakov"],
         "tags": CALM_TAGS,
     },
     "snow": {
-        "name": "quiet and wintry", "energy": "calm", "icon": "❄️", "theme": "snow",
+        "name": "quiet and wintry", "energy": "calm", "theme": "snow",
         "because": "Snow makes everything quieter, so the songs are hushed and spacious.",
         "artists": ["Sufjan Stevens", "Fleet Foxes", "Bon Iver", "Agnes Obel", "Sigur Rós", "The Paper Kites", "Novo Amor", "Ólafur Arnalds"],
         "tags": CALM_TAGS,
     },
     "fog": {
-        "name": "dreamy and hazy", "energy": "calm", "icon": "🌫️", "theme": "fog",
+        "name": "dreamy and hazy", "energy": "calm", "theme": "fog",
         "because": "Fog blurs everything, so we went for hazy, dreamy guitars.",
         "artists": ["Beach House", "Slowdive", "Cocteau Twins", "Mazzy Star", "Cigarettes After Sex", "Wild Nothing", "Men I Trust"],
         "tags": ["dream pop", "shoegaze", "ambient", "indie"],
     },
     "overcast": {
-        "name": "mellow", "energy": "calm", "icon": "☁️", "theme": "cloudy",
+        "name": "mellow", "energy": "calm", "theme": "cloudy",
         "because": "Grey skies suit easygoing, mellow songs.",
         "artists": ["The Paper Kites", "Khruangbin", "Men I Trust", "Mac DeMarco", "Clairo", "Still Woozy", "Rex Orange County", "Lizzy McAlpine"],
         "tags": CALM_TAGS,
     },
     "night_warm": {
-        "name": "warm summer night", "energy": "energetic", "icon": "🌙", "theme": "night",
+        "name": "warm summer night", "energy": "energetic", "theme": "night",
         "because": "A warm night calls for smooth, late-night grooves.",
         "artists": ["The Weeknd", "Frank Ocean", "SZA", "Steve Lacy", "Kali Uchis", "Daniel Caesar", "Giveon", "Tame Impala"],
         "tags": ["r&b", "soul", "funk", "electronic", "hip hop"],
     },
     "night_cold": {
-        "name": "cold and starry", "energy": "calm", "icon": "🌙", "theme": "night",
+        "name": "cold and starry", "energy": "calm", "theme": "night",
         "because": "A cold, clear night suits quiet, reflective songs.",
         "artists": ["Phoebe Bridgers", "Novo Amor", "The xx", "Daughter", "James Blake", "Ólafur Arnalds", "London Grammar"],
         "tags": CALM_TAGS,
     },
     "night_mild": {
-        "name": "calm evening", "energy": "calm", "icon": "🌙", "theme": "night",
+        "name": "calm evening", "energy": "calm", "theme": "night",
         "because": "A calm evening is the time for laid-back, groovy songs.",
         "artists": ["Khruangbin", "Men I Trust", "Rhye", "The xx", "Tom Misch", "FKJ", "Jordan Rakei", "Beach House"],
         "tags": ["soul", "r&b", "jazz", "funk", "indie", "dream pop"],
     },
     "hot": {
-        "name": "hot and sunny", "energy": "energetic", "icon": "☀️", "theme": "sunny",
+        "name": "hot and sunny", "energy": "energetic", "theme": "sunny",
         "because": "Heat and sunshine call for upbeat songs you can dance to.",
         "artists": ["Dua Lipa", "Bad Bunny", "Harry Styles", "Lizzo", "Bruno Mars", "Doja Cat", "Kygo", "Calvin Harris"],
         "tags": UPBEAT_TAGS,
     },
     "warm": {
-        "name": "bright and easy", "energy": "energetic", "icon": "🌤️", "theme": "sunny",
+        "name": "bright and easy", "energy": "energetic", "theme": "sunny",
         "because": "Warm, pleasant weather suits light, feel-good songs.",
         "artists": ["Vampire Weekend", "Jack Johnson", "Tame Impala", "Peach Pit", "Hippo Campus", "Rex Orange County", "Still Woozy", "Glass Animals"],
         "tags": UPBEAT_TAGS,
     },
     "cool": {
-        "name": "fresh and breezy", "energy": "energetic", "icon": "🌤️", "theme": "breezy",
+        "name": "fresh and breezy", "energy": "energetic", "theme": "breezy",
         "because": "Cool, fresh air suits bright, foot-tapping folk and indie.",
         "artists": ["The Lumineers", "Vance Joy", "Of Monsters and Men", "Hozier", "Noah Kahan", "The Head and the Heart", "Mumford & Sons", "Fleetwood Mac"],
         "tags": ["folk", "indie", "rock", "pop", "americana"],
     },
     "cold": {
-        "name": "crisp and cold", "energy": "calm", "icon": "🧣", "theme": "cold",
+        "name": "crisp and cold", "energy": "calm", "theme": "cold",
         "because": "Cold, clear days suit warm acoustic songs.",
         "artists": ["Fleet Foxes", "Gregory Alan Isakov", "The Paper Kites", "Iron & Wine", "Big Thief", "Novo Amor", "Sufjan Stevens", "The National"],
         "tags": CALM_TAGS,
     },
 }
+
+
+# Background photo for each weather theme, from Wikimedia Commons.
+# CC BY / CC BY-SA licenses require crediting the photographer, so
+# base.html shows these credits at the bottom of every page.
+PHOTOS = {
+    "sunny": {"file": "img/sunny.jpg", "artist": "Jmh2o", "license": "CC BY-SA 4.0",
+               "source": "https://commons.wikimedia.org/wiki/File:Charleroi_-_clouds_at_sunset_-_01.jpg"},
+    "breezy": {"file": "img/breezy.jpg", "artist": "W.carter", "license": "CC BY-SA 4.0",
+               "source": "https://commons.wikimedia.org/wiki/File:Altocumulus_and_cumulus_over_G%C3%A5seberg.jpg"},
+    "cloudy": {"file": "img/cloudy.jpg", "artist": "Dietmar Rabich", "license": "CC BY-SA 4.0",
+               "source": "https://commons.wikimedia.org/wiki/File:Banff_National_Park_(AB,_Canada),_Bankhead,_Upper_Bankhead_--_2022_--_2318.jpg"},
+    "rain": {"file": "img/rain.jpg", "artist": "Tony5875", "license": "CC BY-SA 4.0",
+               "source": "https://commons.wikimedia.org/wiki/File:Rain_Droplets.jpg"},
+    "rain-night": {"file": "img/rain-night.jpg", "artist": "迷惘的人生", "license": "CC BY-SA 2.0",
+               "source": "https://commons.wikimedia.org/wiki/File:Christmas_lights_at_night_in_Chianti_Plaza_20221102b.jpg"},
+    "night": {"file": "img/night.jpg", "artist": "Anil Öztas", "license": "CC BY 4.0",
+               "source": "https://commons.wikimedia.org/wiki/File:Bischofswiesen_(DE),_Watzmann_--_2024_--_0048.jpg"},
+    "snow": {"file": "img/snow.jpg", "artist": "George Chernilevsky", "license": "Public domain",
+               "source": "https://commons.wikimedia.org/wiki/File:Birchwood_Slavnoe_2012_G1.jpg"},
+    "fog": {"file": "img/fog.jpg", "artist": "George Chernilevsky", "license": "Public domain",
+               "source": "https://commons.wikimedia.org/wiki/File:Desna_river_Vinn_meadow_2016_G9.jpg"},
+    "storm": {"file": "img/storm.jpg", "artist": "Atef Ouni", "license": "CC BY-SA 4.0",
+               "source": "https://commons.wikimedia.org/wiki/File:Coup_de_foudre_et_bateaux_amarr%C3%A9es_aux_cotes_de_la_Galite.jpg"},
+}
+PHOTOS["cold"] = PHOTOS["breezy"]  # cold, clear days use the same sky

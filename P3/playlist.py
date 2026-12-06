@@ -1,6 +1,24 @@
 from catalog import MOODS
 
 
+def _photo_for(cond, night, temp):
+    """Background photo that shows the actual sky (not just the mood),
+    e.g. an overcast night gets grey clouds, not stars."""
+    if "thunder" in cond:
+        return "storm"
+    if "rain" in cond or "drizzle" in cond:
+        return "rain-night" if night else "rain"
+    if "snow" in cond:
+        return "snow"
+    if cond == "foggy":
+        return "fog"
+    if cond == "overcast":
+        return "cloudy"
+    if night:
+        return "night"
+    return "sunny" if temp >= 65 else "breezy"
+
+
 def pick_mood(weather):
     """Weather dict -> mood dict (our own logic).
 
@@ -33,6 +51,7 @@ def pick_mood(weather):
         key = "cold"
 
     mood = dict(MOODS[key], key=key)
+    mood["photo"] = _photo_for(cond, night, temp)
     time_of_day = "daytime" if weather["is_day"] else "nighttime"
     clock = f" ({weather['local_time']} local time)" if weather.get("local_time") else ""
     mood["why"] = (f"It's {temp}°F and {cond} in {weather['city'].split(',')[0]}, "

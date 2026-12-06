@@ -3,8 +3,9 @@
 <li class="track{{ ' no-preview' if not s.preview }}"
     {% if s.preview %}data-preview="{{ s.preview }}"{% endif %}
     data-title="{{ s.title }}" data-artist="{{ s.artist }}" data-art="{{ s.artwork or '' }}">
+  {% if number %}<span class="track-num">{{ number }}</span>{% endif %}
   <div class="track-art">
-    {% if s.artwork %}<img src="{{ s.artwork }}" alt="" loading="lazy">{% else %}<span class="art-fallback">♪</span>{% endif %}
+    {% if s.artwork %}<img src="{{ s.artwork }}" alt="" loading="lazy">{% endif %}
     {% if s.preview %}
       <button type="button" class="play-btn" aria-label="Play preview of {{ s.title }} by {{ s.artist }}">
         <span class="icon-play"></span><span class="icon-pause"></span>
@@ -12,23 +13,16 @@
     {% endif %}
   </div>
   <div class="track-main">
-    <div class="track-title">
-      {% if number %}<span class="track-num">{{ number }}</span>{% endif %}
-      <strong>{{ s.title }}</strong>
-      <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>
-    </div>
+    <div class="track-title"><strong>{{ s.title }}</strong><span class="playing-label">Playing</span></div>
     <div class="track-meta">
-      <span>{{ s.artist }}</span>{% if s.genre %}<span class="dot">·</span><span>{{ s.genre }}</span>{% endif %}
+      {{ s.artist }}{% if s.genre %} &middot; {{ s.genre }}{% endif %}{% if s.reason %}<span class="reason"> &middot; {{ s.reason }}</span>{% endif %}
     </div>
     <div class="track-bar"><span></span></div>
     {% if not s.preview %}<div class="track-status">No preview available for this song.</div>{% endif %}
   </div>
-  <div class="track-side">
-    {% if s.reason %}<span class="chip">{{ s.reason }}</span>{% endif %}
-    {% if city %}
-      <a class="more-link" href="{{ url_for('generate', city=city, genre=s.lead or s.artist) }}"
-         title="New playlist built around {{ s.artist }}">More like this →</a>
-    {% endif %}
-  </div>
+  {% if city %}
+    <a class="more-link" href="{{ url_for('generate', city=city, genre=s.lead or s.artist) }}"
+       title="New playlist built around {{ s.artist }}">More like this</a>
+  {% endif %}
 </li>
 {% endmacro %}
