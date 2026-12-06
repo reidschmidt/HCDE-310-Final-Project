@@ -53,7 +53,7 @@ We designed the app to provide helpful feedback when something goes wrong:
 
 ## Technical Choices and Why
 
-Weather Tunes uses three external resources:
+Weather Tunes uses four external resources:
 
 ### 1. Open-Meteo — Geocoding and Weather
 
@@ -67,7 +67,11 @@ We use the iTunes Search API to find songs, artists, album artwork, and availabl
 
 MusicBrainz is our additional depth resource. We use its artist and area information to identify musicians associated with a selected city or region. We then check potential matches against iTunes to reduce incorrect artist matches. This powers the separate Sounds From Your Location feature.
 
-All three resources are free to access and do not require API keys. If Open-Meteo's forecast is unavailable or over its free request limit, the app gets the current weather from MET Norway (api.met.no) instead.
+### 4. MET Norway — Backup Weather
+
+MET Norway's Locationforecast API (api.met.no) is our backup weather source. If Open-Meteo's forecast is unavailable or over its free request limit, the app gets the current temperature, conditions and precipitation from MET Norway instead, so playlists still load. We added it after the deployed site started failing: free PythonAnywhere accounts share one outgoing IP address, so other users could use up Open-Meteo's per-IP limit. MET Norway is free worldwide and is on PythonAnywhere's free-account allowlist.
+
+All four resources are free to access and do not require API keys.
 
 ### JSON Storage
 

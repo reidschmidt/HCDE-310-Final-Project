@@ -35,6 +35,7 @@ We used Claude Code to build the app itself (above) and again for P3, to make th
 - **Sounds From Your Location:** a new section, suggested by a tester, shows artists from your city using MusicBrainz data.
 - **Homepage:** testers didn't know what the site did or that it makes a playlist. We added a short explanation, clearer labels and examples, a "Generate My Playlist" button and clearer error messages.
 - **Deployment:** it wrote a README with setup and PythonAnywhere steps, and a WSGI file.
+- **Backup weather:** after deploying, the live site kept saying the weather service wasn't responding. Free PythonAnywhere accounts share an IP address, so Open-Meteo's per-IP limit could be used up by other users. We used AI to add MET Norway (api.met.no) as a backup weather source, log the real error, and add tests for it.
 
 We also used AI to change the look of the app: the layout, colors, fonts and weather background photos (from Wikimedia Commons, credited on each page).
 

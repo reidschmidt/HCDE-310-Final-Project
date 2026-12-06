@@ -2,7 +2,7 @@
 
 Type a city and Weather Tunes checks the weather there right now, picks a mood from it, and builds a playlist of about 10 songs with 30-second previews. You can add a genre or an artist ("grunge", "J. Cole") to steer it. A separate "Sounds From Your Location" section lists artists from that city.
 
-**APIs (all free, no keys needed):** Open-Meteo (geocoding and weather), iTunes Search (songs and previews), MusicBrainz (where artists are from).
+**APIs (all free, no keys needed):** Open-Meteo (geocoding and weather), MET Norway (backup weather if Open-Meteo is unavailable or over its limit), iTunes Search (songs and previews), MusicBrainz (where artists are from).
 
 ## Run it on your laptop
 
@@ -37,5 +37,6 @@ In the steps below, replace `yourname` with your PythonAnywhere username, and `w
 - `ModuleNotFoundError`: the virtualenv path in step 5 is wrong, or step 3's `pip install` didn't run inside the `.venv`.
 - `ImportError: cannot import name 'app'`: the `path` in the WSGI file doesn't point to the folder holding `app.py`.
 - A page that loads but always shows "service isn't responding": check the error log for a `403` or `ProxyError` (an API was blocked).
+- *"The weather service has hit its request limit"*: both Open-Meteo and MET Norway refused. Free accounts share an IP address with other users, so wait a while and try again.
 
 **Updating after you push changes:** in a Bash console, `cd weather-tunes`, then `git pull`, then click **Reload** on the Web tab.
