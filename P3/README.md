@@ -166,3 +166,7 @@ We made the project decisions, chose the APIs, planned the features and ran user
 1. **Improve artist and genre matching:** User testing showed that some specific artist and genre requests did not return the expected songs. We would continue improving search accuracy so recommendations better reflect the user's actual input, especially for specific artists and genres.
 2. **Make recommendations more distinct:** Testers noticed that different cities could produce similar playlists when they shared similar weather or time conditions. We would improve the mood and recommendation system to create more variety while still reflecting local weather.
 3. **Expand local music discovery:** We would improve the range of artists found through MusicBrainz and make it easier to discover more musicians connected to a user's location.
+
+## Demo Video Link
+
+[Demo Video](demo_video.mp4) 
